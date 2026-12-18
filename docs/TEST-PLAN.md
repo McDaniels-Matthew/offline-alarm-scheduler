@@ -9,12 +9,16 @@
 - Fall-back local time resolves to the first instance only
 - Midnight/date rollover and timezone conversion behavior
 - Invalid hours, minutes, masks, naive datetimes, and duplicated profile IDs are rejected
+- Occurrence keys: round trip, local-wall identity independent of UTC offset
+- Delivery: once on time, late within grace after restart, missed beyond grace, no burst after forward jump, no repeat after backward step, re-arm after a mistaken jump is corrected, profile edits, midnight boundary
+- Saved ledger records: every field required and type-checked; a missing `delivered` field is rejected because loading it as empty would allow replay after a backward clock correction
+- Delivery across both DST transitions, including a two-week minute-by-minute simulation in which every occurrence is decided due exactly once (no crashes simulated)
 
 ## Not yet demonstrated
 
 - RTC calendar initialization and retention under power interruptions
 - NVS schema compatibility, endurance and recovery of partially written settings
-- Exactly-once event delivery across resets or manual time corrections
+- Power-fail-atomic persistence of the delivery ledger on real storage (the model only pins at-least-once replay when the ledger is not saved)
 - Battery, power failure, motor and chime behavior
 - DFU protocol and recovery guarantees; manufacturer hardware integration
 

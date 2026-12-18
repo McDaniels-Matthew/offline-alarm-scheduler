@@ -12,6 +12,7 @@ Inspired by the author's interest in improving a personally owned **Nanu Arc** a
 - Timezone-aware next-occurrence calculation with a deterministic UTC output
 - Explicit policy: nonexistent local alarm times are skipped on spring-forward days; repeated fall-back times fire only at the first occurrence
 - Disabled alarms, overlapping schedules, wall-clock time comparisons, next-occurrence preview
+- Delivery decisions over a persisted ledger: an occurrence is not decided due twice across restarts or backward clock steps; late occurrences within a grace period are delivered, older ones reported as missed (physical sounding across a crash is at-least-once, see `docs/DELIVERY-POLICY.md`)
 - Offline standard-library Python reference code; no telemetry, network calls, accounts or cloud services
 - Unit tests covering normal days and U.S. DST boundaries
 
@@ -49,7 +50,7 @@ The package layout makes `offline_alarm` importable directly from the repository
 - Keep test data synthetic and review all commits before publishing.
 - Avoid claims of demonstrated device compatibility until independently validated.
 
-See `docs/ARCHITECTURE.md`, `docs/DST-POLICY.md`, `docs/TEST-PLAN.md`, `docs/PROVENANCE.md`, `SECURITY.md`.
+See `docs/ARCHITECTURE.md`, `docs/DST-POLICY.md`, `docs/DELIVERY-POLICY.md`, `docs/TEST-PLAN.md`, `docs/PROVENANCE.md`, `SECURITY.md`.
 
 ## Project goals
 
